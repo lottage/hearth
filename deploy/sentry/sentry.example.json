@@ -1,0 +1,84 @@
+{
+  "_help": "Replace the cameras with your own Home Assistant camera entity ids (python -m hearth.sentry --discover lists them). The Home Assistant token is NOT here: it is HASS_TOKEN in the environment.",
+  "timezone": "UTC",
+  "data_dir": "./sentry-data",
+  "cameras": [
+    {
+      "id": "camera.front_porch",
+      "name": "Front porch",
+      "power": "mains",
+      "poll_interval_s": 120,
+      "triggers": [
+        "binary_sensor.front_porch_person"
+      ]
+    },
+    {
+      "id": "camera.garden",
+      "name": "Garden",
+      "power": "battery",
+      "battery_sensor": "sensor.garden_battery",
+      "triggers": [
+        "binary_sensor.garden_motion"
+      ],
+      "wildlife": true
+    },
+    {
+      "id": "camera.driveway",
+      "name": "Driveway",
+      "power": "solar",
+      "battery_sensor": "sensor.driveway_battery",
+      "poll_interval_s": 600,
+      "triggers": [
+        "event.driveway_detection"
+      ]
+    }
+  ],
+  "vision": {
+    "url": "http://127.0.0.1:8004/v1",
+    "model": "vision",
+    "max_tokens": 180,
+    "timeout_s": 75,
+    "queue_url": ""
+  },
+  "coordinator": {
+    "url": ""
+  },
+  "wake": {
+    "solar_poll_min_percent": null,
+    "wildlife_cooldown_s": 300,
+    "error_backoff_s": 180
+  },
+  "features": {
+    "tapo_clips": "auto",
+    "tapo_push": "auto",
+    "obsidian_dossiers": false
+  },
+  "tapo": {
+    "sync_delay_s": 40,
+    "push": {
+      "active_notifications_entity": "",
+      "last_notification_entity": ""
+    }
+  },
+  "qdrant": {
+    "url": "",
+    "collection": "agent_memories",
+    "embedder_url": ""
+  },
+  "valkey": {
+    "host": "",
+    "port": 6379
+  },
+  "assembly": {
+    "url": ""
+  },
+  "ha_sensors": {
+    "publish": true,
+    "subject": "sensor.last_subject_detected",
+    "wildlife": "sensor.last_wildlife_sighting"
+  },
+  "storage": {
+    "max_clips_per_camera": 15,
+    "max_mb_per_camera": 1024
+  }
+}

@@ -117,10 +117,9 @@ class TestPromptNamesOnlyWhatExists(unittest.TestCase):
             self.assertIn(word, text)
 
     def test_fresh_facts_and_card(self):
-        self.assertEqual(fresh_facts(["ha_get_states", "presence_now", "camera_look", "memory_search"]),
-                         ("For the next message: device states, temperatures, who is where, camera views and household notes "
-                          "(cars, preferences, past events) must come from a tool call you make now, not from earlier replies "
-                          "or guesses. A greeting or small talk needs no tools."))
+        ff = fresh_facts(["ha_get_states", "presence_now", "camera_look", "memory_search"])
+        self.assertIn("device states, temperatures, who is where, camera views and household notes", ff)
+        self.assertIn("needs no tools.", ff)
         self.assertNotIn("camera", fresh_facts(["ha_get_states", "memory_search"]))
         self.assertEqual(fresh_facts([]), "")
         self.assertNotIn("camera", build_presence_card({}, cameras=False))

@@ -32,9 +32,11 @@ Hearth registers its tools, routes and hooks with the platform when `config.json
   recorder bench for choosing a recogniser, and a relay that lets an Alexa skill reach Computer without exposing the
   house to the internet.
 - **Other** (`adguard_blocks`, `immich_client`): a one-touch content block through AdGuard Home, and a photo client.
+- **Wildlife & presence sentry** (`hearth.sentry`, optional): a separate service that watches your Home Assistant cameras
+  with a vision model. See the section below.
 - `deploy/`: things you run elsewhere. `alexa-skill/` builds the Alexa skill, `voice-server/` is a speech-to-text and
   text-to-speech server with Wyoming endpoints for Home Assistant, `cluster-bridge/wildlife_admin.py` applies
-  presence corrections on the camera host.
+  presence corrections on the camera host, `sentry/` has the sentry's example config, environment file and systemd unit.
 
 ## Security
 
@@ -83,17 +85,17 @@ download on the first start.
 ```
 python3 -m venv ~/stonesage      # once (Windows PowerShell: py -m venv $HOME/stonesage)
 . ~/stonesage/bin/activate       # in every new terminal (Windows: & $HOME/stonesage/Scripts/Activate.ps1)
-pip install "git+https://github.com/lottage/hearth@v0.1.0-rc.9"   # brings Lodestone and StoneSage along, at the same release
-pip install --upgrade "git+https://github.com/lottage/hearth@v0.1.0-rc.9"   # an existing install moves to this release (all three)
+pip install "git+https://github.com/lottage/hearth@v0.1.0-rc.10"   # brings Lodestone and StoneSage along, at the same release
+pip install --upgrade "git+https://github.com/lottage/hearth@v0.1.0-rc.10"   # an existing install moves to this release (all three)
 python -m lodestone.installer --docker                        # looks at the machine, writes docker-compose.yml and .env here
 # the installer wrote your API keys into .env; HASS_TOKEN (a Home Assistant long-lived access token) can stay empty: the setup wizard asks for it. Then
 docker compose up -d --build
 ```
 
-**Images.** While a release has no published images (every pre-release, such as v0.1.0-rc.9) the installer writes `build:`
+**Images.** While a release has no published images (every pre-release, such as v0.1.0-rc.10) the installer writes `build:`
 sections: Compose builds the layers' images itself from GitHub at that tag (no clone needed; the first start takes a few
 minutes longer), then downloads the models. For a release with published images the file names them by version instead
-(`ghcr.io/lottage/<layer>:0.1.0-rc.9`, never `latest`). `--build` / `--no-build` override the choice; the one command,
+(`ghcr.io/lottage/<layer>:0.1.0-rc.10`, never `latest`). `--build` / `--no-build` override the choice; the one command,
 `docker compose up -d --build`, works either way.
 
 First start, read this once: stock Ubuntu needs `docker-buildx` (Docker's own repository has it as `docker-buildx-plugin`)
@@ -109,7 +111,11 @@ change `STONESAGE_BIND` / `LODESTONE_BIND` in `.env`; to reach the cockpit by a 
 `cluster.*_url`, your Home Assistant URL and token); after that it is yours to edit in the cockpit. Describe the house
 there (`household`, `infra_words`, see below). **Time zone:** the installer copies this computer's zone into `.env` as `TZ`
 (and asks at a terminal when the computer says UTC or nothing, Enter keeps the default; `--timezone Region/City` sets it
-without asking). The cockpit's clock, greetings and schedules use it. To change it later, edit `TZ=` in `.env` (a name such
+without asking). In a script on a computer that reports UTC (or nothing) nobody is asked and `TZ` is left unset, with a
+comment in `.env`: StoneSage then takes the time zone Home Assistant itself is configured with (`/api/config`, once Home Assistant
+is connected), so a scripted install on a UTC server still tells local time; until then it says UTC. The order everywhere is
+`server.timezone` in `config.json`, then `TZ`, then Home Assistant's zone, then the machine's. The cockpit's clock, greetings and
+schedules use it. To change it later, edit `TZ=` in `.env` (a name such
 as `Europe/Paris`) and run `docker compose up -d` again; without Docker, set the `TZ` environment variable of the
 process that runs StoneSage (for a systemd unit, `Environment=TZ=Europe/Paris`) or `"server": {"timezone": "..."}` in
 `config.json`. Without Python, `docker/docker-compose.yml` and `docker/.env.example` in
@@ -165,7 +171,7 @@ rules the engines need, not run.
 research record. It is the same install with one more package and one more flag:
 
 ```
-pip install --upgrade "git+https://github.com/lottage/hearth@v0.1.0-rc.9" "git+https://github.com/lottage/grove@v0.1.0-rc.9"
+pip install --upgrade "git+https://github.com/lottage/hearth@v0.1.0-rc.10" "git+https://github.com/lottage/grove@v0.1.0-rc.10"
 python -m lodestone.installer --docker --with-garden
 ```
 
@@ -196,7 +202,7 @@ Hearth depends on Lodestone and StoneSage (neither is on PyPI); pip fetches both
 of the install:
 
 ```
-git clone --branch v0.1.0-rc.9 https://github.com/lottage/hearth
+git clone --branch v0.1.0-rc.10 https://github.com/lottage/hearth
 cd hearth
 pip install -e .
 ```
@@ -230,6 +236,104 @@ The voice server corrects near-miss spellings of your household's names (a recog
 "Bella"). The names live in a file that is not tracked: copy `deploy/voice-server/vocab.example.txt` to
 `deploy/voice-server/vocab.txt` (or point `VOICE_VOCAB` at your own file) and put your own names in it. Without a
 `vocab.txt` the server still starts and simply corrects nothing.
+
+## Wildlife & presence sentry (optional)
+
+A small service of its own (`python -m hearth.sentry`, not part of the cockpit process) that looks at your cameras when
+something happens, asks a vision model what is in the picture, and keeps a log: a person (a known one, or an unrecognized
+visitor), a pet (yours, or a stray), or a wild animal, which it names, remembers and recognises on the next visit. A confirmed
+animal gets a short burst of follow-up pictures. Sightings go to an activity log and a snapshot folder, and, if you leave it
+on, to two Home Assistant sensors (`sensor.last_subject_detected`, `sensor.last_wildlife_sighting`) you can use in automations.
+
+**It works with any camera Home Assistant can show a picture of**: Reolink, Amcrest, UniFi, Frigate, ONVIF, a generic RTSP
+camera, anything with a `camera.*` entity. Pictures come from Home Assistant's own `/api/camera_proxy/<entity>`, so switching
+brands is a matter of changing entity ids in one file. Nothing about a house is in the code: cameras, motion entities and battery
+sensors are all settings.
+
+```
+python -m hearth.sentry --discover     # lists the camera and motion-looking entities Home Assistant has (needs HASS_TOKEN)
+python -m hearth.sentry --print-config # an example sentry.json
+python -m hearth.sentry --check        # reads the config and says what it will do; no network
+```
+
+```
+{
+  "cameras": [
+    {"id": "camera.front_porch", "name": "Front porch", "power": "mains", "poll_interval_s": 120,
+     "triggers": ["binary_sensor.front_porch_person"]},
+    {"id": "camera.garden", "name": "Garden", "power": "battery", "battery_sensor": "sensor.garden_battery",
+     "triggers": ["binary_sensor.garden_motion"]}
+  ]
+}
+```
+
+- `id`: the Home Assistant camera entity. `power`: `mains`, `battery` or `solar` (see below). Leave it out and the camera is
+  treated as a battery camera, the cautious choice.
+- `triggers`: entities that mean "something happened at this camera", whatever integration provides them: a `binary_sensor`
+  (looked at when it turns on) or an `event` entity (looked at on every new event). A `{"entity": ..., "label": ...}` object
+  changes the camera name a sighting is logged under. Without triggers a mains camera is checked on a timer: a cheap
+  comparison of two small pictures, and the vision model only when the scene changed.
+- `battery_sensor`: the entity with the camera's charge in percent (used for solar timers and to skip bursts on a low battery).
+- Other settings (all optional): `vision` (the model's address; or `VISION_URL`), `coordinator` (names wild animals; without it they
+  get plain names like `Deer-01`), `timezone`, `data_dir`, `wake` and `storage` limits, `ha_sensors`, and the services below.
+
+**Battery and solar cameras: wake limits, and why.** A battery camera sleeps until it is told to wake, and every wake costs it a few
+seconds of Wi-Fi and encoder power. A camera that is polled on a timer is a camera with a flat battery by the weekend. So:
+`mains` cameras may be checked on a timer (`poll_interval_s`, default 120 s); `battery` cameras are never woken on a timer, only by a
+trigger, and then at most once per `trigger_debounce_s` (default 180 s, three minutes); `solar` cameras are not polled either until
+you set `wake.solar_poll_min_percent`, and then only while the charge is at or above it. A failed picture backs a camera off for
+three minutes. Follow-up bursts (default 4 frames, 8 s apart) are skipped when a battery or solar camera is below 15 %. Each of these
+can be set per camera, but the defaults are the safe ones.
+
+**People and pets are learned, not shipped.** `known_entities.json` in the data directory starts empty. Until you add a profile,
+a person is logged as an "Unrecognized Visitor" and a pet as "Unknown Cat" / "Unknown Dog". Add a profile by editing the file or
+with `deploy/cluster-bridge/wildlife_admin.py profile-add` (set `WILDLIFE_DIR` to the sentry's data directory; the file is
+picked up while the sentry runs); a lone cat or dog is recognised by its species,
+and a profile can carry `match` rules (gender, hair, words, coat colours) for a house with several, as documented in
+`hearth/sentry/profiles.py`. Wild animals are named by the coordinator model and remembered in `wildlife_registry.json`.
+
+**Tapo extras (only for Tapo cameras, switched on only when they can work).** With Home Assistant's `tapo_control` integration
+loaded, `ffmpeg` and `ffprobe` installed, and a camera's `tapo_entry_id` set, the sentry can also pull the newest clip from the
+camera's SD card after an alert, take five frames, and require real movement across them before asking the vision model; and it can
+hear the Tapo app's push notification on a phone that runs Home Assistant's companion app (`tapo.push.active_notifications_entity`,
+`tapo.push.last_notification_entity`, with `keywords` on each camera) as a free, battery-friendly wake-up. With another brand, or
+without the integration, none of this runs and the log says why in one line; `"features": {"tapo_clips": false}` /
+`"tapo_push": false` turns either off.
+
+**Optional services, all off until you configure them:** `features.obsidian_dossiers` (a markdown page per wild animal),
+`qdrant` (index sightings for semantic search; needs `embedder_url`), `valkey` (short-lived "last seen" facts), `assembly` (post
+alerts to an agent channel), and `vision.queue_url` with `STONESAGE_VISION_KEY` (hand frames to StoneSage's queue while the
+vision engine is lent out).
+
+**Run it with Docker.** The installer adds it to the stack behind a flag; the vision model is the stack's own (`--vision`) or one
+you already run (`--sentry-vision-url`):
+
+```
+python -m lodestone.installer --docker --vision --with-sentry
+```
+
+It writes a `sentry` service (the Hearth image, running `python -m hearth.sentry`) and an empty `sentry.json` next to
+`docker-compose.yml`. Put your cameras in `sentry.json` and a Home Assistant long-lived access token in `HASS_TOKEN` in `.env`
+(the sentry cannot start without it); with no camera listed it waits and looks again every 30 seconds. An existing `sentry.json`
+is never overwritten.
+
+**Run it on bare metal.** In the virtual environment where Hearth is installed:
+
+```
+sudo useradd --system --home /var/lib/hearth-sentry hearth
+sudo mkdir -p /etc/hearth && python -m hearth.sentry --print-config | sudo tee /etc/hearth/sentry.json
+python -m hearth.sentry --print-env | sudo tee /etc/hearth/sentry.env && sudo chmod 600 /etc/hearth/sentry.env   # then edit it: HASS_TOKEN
+python -m hearth.sentry --print-unit --python "$(command -v python)" | sudo tee /etc/systemd/system/hearth-sentry.service
+sudo systemctl daemon-reload && sudo systemctl enable --now hearth-sentry
+```
+
+`deploy/sentry/` has the same three files, ready made. The unit runs as an unprivileged user and keeps its data in
+`/var/lib/hearth-sentry`.
+
+**Privacy.** Camera pictures go from Home Assistant to the sentry and from the sentry to the vision model you pointed it at, and
+nowhere else. If that is a model on your own machine (the installer's default), a frame never leaves your network. Snapshots and the
+activity log stay in the data directory (older footage is pruned: at most 15 clips and 1 GB per camera). The Home Assistant token is
+read from the environment only; a config file that contains one is refused.
 
 ## Backups and upgrades
 

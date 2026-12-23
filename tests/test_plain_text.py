@@ -42,7 +42,7 @@ class TestFinalAnswerIsPlain(unittest.TestCase):
     def test_the_final_event_has_no_markdown(self):
         from test_courage_agent import make_agent
         agent, _ = make_agent(ScriptedLLM(reply("It's currently **8:32 AM**.")))
-        final = [e for e in run(agent, "What time is it?") if e["type"] == "final"][-1]
+        final = [e for e in run(agent, "How late is it?") if e["type"] == "final"][-1]
         self.assertEqual(final["content"], "It's currently 8:32 AM.")
 
 

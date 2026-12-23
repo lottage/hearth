@@ -24,6 +24,23 @@ class HomeAssistantClient:
         # service call, so nothing we just changed is ever read from before the change.
         self._states_cache: Optional[tuple] = None
 
+    def time_zone(self) -> str:
+        """Home Assistant's own configured time zone ("Europe/Paris"), '' when it cannot be read. Remembered for an hour (a
+        failed read for a minute), so asking on every clock read costs nothing."""
+        at, name = getattr(self, "_zone_cache", (-1e9, ""))
+        if time.monotonic() - at < (3600 if name else 60):
+            return name
+        name = ""
+        if self.token:
+            try:
+                req = urllib.request.Request(f"{self.base_url}/api/config", headers=self._get_headers())
+                with urllib.request.urlopen(req, timeout=3) as resp:
+                    name = str(json.loads(resp.read().decode("utf-8")).get("time_zone") or "").strip()
+            except Exception:
+                name = ""
+        self._zone_cache = (time.monotonic(), name)
+        return name
+
     def set_token(self, token: str):
         self.token = token.strip()
 

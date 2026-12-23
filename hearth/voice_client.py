@@ -20,11 +20,12 @@ DEFAULTS = {"stt_engine": "", "timeout_s": 15.0}
 
 
 def settings(config: Dict[str, Any]) -> Dict[str, Any]:
-    """config.json "voice"; the server and the old voice host come from the endpoint table (lodestone/endpoints.py)."""
+    """config.json "voice"; the server and optional legacy fallback come from the endpoint table (lodestone/endpoints.py)."""
     config = config or {}
-    legacy = endpoints.url("voice_legacy", config)
+    vcfg = config.get("voice") or {}
+    legacy = endpoints.url("voice_legacy", config) if vcfg.get("legacy_enabled") is not False else ""
     base = {**DEFAULTS, "stt_url": endpoints.url("voice", config), "stt_fallback_url": f"{legacy}:8200" if legacy else ""}
-    return {**base, **(config.get("voice") or {})}
+    return {**base, **vcfg}
 
 
 def _post_audio(base: str, audio: bytes, mime: str, model: str, timeout: float) -> Dict[str, Any]:
@@ -70,3 +71,26 @@ def transcribe_with(base: str, audio: bytes, mime: str, engine: str, timeout: fl
     res = _post_audio(base, audio, mime, engine, timeout)
     res.setdefault("ms", round((time.time() - t) * 1000))
     return res
+
+
+def check_turn(cfg: Dict[str, Any], audio_bytes: bytes, mime_type: str = "audio/wav", threshold: float = 0.5) -> Optional[Dict[str, Any]]:
+    """Call Smart Turn v3 ONNX (/v1/audio/turn) on the voice server; returns None on error/unsupported."""
+    if not audio_bytes or "wav" not in (mime_type or "").lower():
+        return None
+    import urllib.request
+    vcfg = cfg.get("voice") or {}
+    base = str(vcfg.get("stt_url") or "").rstrip("/")
+    if not base:
+        return None
+    url = base + "/v1/audio/turn"
+    boundary = "----StoneSageTurnBoundary"
+    body = (
+        f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"turn.wav\"\r\n"
+        f"Content-Type: audio/wav\r\n\r\n"
+    ).encode("utf-8") + audio_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
+    try:
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+        with urllib.request.urlopen(req, timeout=1.5) as resp:
+            return json.loads(resp.read(4096).decode("utf-8", errors="replace"))
+    except Exception:
+        return None

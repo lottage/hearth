@@ -55,7 +55,7 @@ _get_vision_queue = None      # platform: frames that wait for the vision engine
 _hot_load_vision = None       # platform: a person-started camera request takes the vision card back from the garden
 _stonesage_data_dir = None
 config = None
-get_courage_agent = None
+get_computer_agent = None
 get_trace_log = None
 hass = None
 load_config = None
@@ -519,7 +519,7 @@ def get_scenes():
     global _scenes
     if _scenes is None:
         from hearth.scenes import Scenes
-        from stonesage.courage.tools import infra_words
+        from stonesage.computer.tools import infra_words
         _scenes = Scenes(lambda: load_config(), lambda d=None: hass.get_states(d), lambda *a, **k: hass.call_service(*a, **k),
                          lambda oid: hass.get_script_config(oid), speak=_courage_speak,
                          infra_words=lambda: infra_words(_household().infra_words))
@@ -557,8 +557,8 @@ _alexa_relay = None
 
 def _alexa_turn(history: List[Dict[str, str]], session_id: str):
     """One Computer turn for the Alexa skill: (text to speak, whether a yes/no is now pending so the Alexa session stays open)."""
-    from stonesage.courage.agent import spoken, streamed
-    agent = get_courage_agent()
+    from stonesage.computer.agent import spoken, streamed
+    agent = get_computer_agent()
     answer, got_final = "", False
     for ev in streamed(agent.run(history, session_id)):
         if ev["type"] in ("partial", "final"):
@@ -823,23 +823,34 @@ _home_status_cache: Dict[str, Any] = {"at": 0.0, "data": {}}
 
 
 def _ha_home_status() -> Dict[str, Dict[str, Any]]:
-    """Residents' HA person state (phone GPS / Life360), 30 s cache: {"<name>": {state, source_label, since_min}}."""
+    """Residents' HA person state (phone GPS / Life360), 30 s cache: {"<name>": {state, source_label, since_min}}. With no
+    household named, the people Home Assistant itself knows that have a device tracker (its system users, such as the
+    Mosquitto add-on's, are not people: rc.9 listed them as residents)."""
     if time.time() - _home_status_cache["at"] < 30:
         return _home_status_cache["data"]
     out: Dict[str, Dict[str, Any]] = {}
-    for name in (load_config().get("patrol") or {}).get("residents") or _household().people:
-        st = hass.get_state(f"person.{name.lower()}")
+    names = (load_config().get("patrol") or {}).get("residents") or _household().people
+    if names:
+        states = [hass.get_state(f"person.{name.lower()}") for name in names]
+    else:
+        from stonesage.courage.tools import real_people
+        states = real_people(hass.get_states("person").get("entities") or [])
+    for st in states:
         if not st:
             continue
+        name = (st.get("entity_id") or "").split(".", 1)[-1]
+        if names and not name:
+            continue
+        key = name.lower()
         src = (st.get("attributes") or {}).get("source") or ""
         since = None
         try:
-            changed = datetime.fromisoformat(st["last_changed"].replace("Z", "+00:00"))
+            changed = datetime.fromisoformat((st.get("last_changed") or st.get("last_updated") or "").replace("Z", "+00:00"))
             since = round((datetime.now(timezone.utc) - changed).total_seconds() / 60, 1)
         except Exception:
             pass
-        out[name.lower()] = {"state": st.get("state"), "source": src, "since_min": since,
-                             "source_label": "Life360" if "life360" in src else "phone GPS"}
+        out[key] = {"state": st.get("state"), "source": src, "since_min": since,
+                    "source_label": "Life360" if "life360" in src else "phone GPS"}
     _home_status_cache.update(at=time.time(), data=out)
     return out
 
@@ -924,7 +935,7 @@ def _tts_warm() -> None:
     try:
         from hearth import tts_cache
         from hearth import reflex
-        from stonesage.courage.agent import CANNED_LINES
+        from stonesage.computer.agent import CANNED_LINES
         from harness.connectors.voice_connector import voice_connector
         ents = reflex.candidates(lambda d: hass.get_states(d))
         lines = tts_cache.reflex_lines([(e.get("friendly_name") or e["entity_id"], e.get("state")) for e in ents], CANNED_LINES)
@@ -956,7 +967,7 @@ def _unpack_entities(res: Any) -> List[Dict[str, Any]]:
 
 
 def courage_home() -> Dict[str, Any]:
-    """Computer's house, for the platform's agent builder (server.get_courage_agent): its home tools, the presence card,
+    """Computer's house, for the platform's agent builder (server.get_computer_agent): its home tools, the presence card,
     the on/off reflex and learned phrasings, and the phone that approves actions (HA mobile app) if one is set up."""
     from hearth.reflex import LearnedReflexes, resolve
     from hearth.persona import render_persona
@@ -1036,7 +1047,7 @@ def ground_context(agent_id: str, user_query: str) -> List[str]:
     injections: List[str] = []
     # 0. Verified Human & Pet Profiles Grounding
     entity_keywords = tuple(_household().keys) + ("pet", "pets", "cat", "dog", "who", "family", "resident", "animals", "animal", "creature", "where", "what's", "whats", "see", "seen")
-    if agent_id in ("home-agent", "wildlife-agent", "companion", "courage-computer", "courage") or any(k in q_lower for k in entity_keywords):
+    if agent_id in ("home-agent", "wildlife-agent", "companion", "computer", "courage") or any(k in q_lower for k in entity_keywords):
         try:
             from harness.core.entity_profiles import entity_profiles
             summary = entity_profiles.get_grounded_entity_summary()   # "" when no profiles are kept
@@ -1052,7 +1063,7 @@ def ground_context(agent_id: str, user_query: str) -> List[str]:
                        "where's", "did you see", "have you seen", "who is", "who\'s", *_household().keys,
                        "visitor", "stranger", "anyone", "realtime", "real time", 
                        "right now", "take a look", "check")
-    needs_vision = (agent_id in ("radagast", "sentinel", "faunasentinel", "courage-computer", "courage")) or any(k in q_lower for k in vision_keywords)
+    needs_vision = (agent_id in ("radagast", "sentinel", "faunasentinel", "computer", "courage")) or any(k in q_lower for k in vision_keywords)
 
     if needs_vision:
         # A. Query Real-Time Human, Pet & Perimeter Presence from Home Assistant Sensors & Valkey A-MEM
@@ -1420,8 +1431,8 @@ def bind(app_ctx) -> None:
     global _get_vision_queue, _hot_load_vision
     _get_vision_queue = app_ctx.services.get("get_vision_queue")
     _hot_load_vision = app_ctx.services.get("hot_load_vision")
-    global get_courage_agent
-    get_courage_agent = app_ctx.services["get_courage_agent"]
+    global get_computer_agent
+    get_computer_agent = app_ctx.services["get_computer_agent"]
     global get_trace_log
     get_trace_log = app_ctx.services["get_trace_log"]
     global load_config
@@ -1431,5 +1442,7 @@ def bind(app_ctx) -> None:
     hass = HomeAssistantClient(endpoints.url("homeassistant", config),
                                config.get("homeassistant", {}).get("token", ""))
     immich = ImmichClient(config.get("immich", {}), os.path.join(ROOT_DIR, "uploads"))
+    from lodestone import site as _site
+    _site.set_fallback_zone(lambda: hass.time_zone() if hass is not None else "")   # no zone in config or TZ: the house's own
     from hearth import ha_policy      # the order parser finds the thermostat / lights among Home Assistant's own entities
     ha_policy.bind(lambda domain: [e["entity_id"] for e in (hass.get_states(domain_filter=domain).get("entities") or [])])

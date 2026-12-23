@@ -82,7 +82,7 @@ def _trim(cache_dir: str) -> None:
 
 def reflex_lines(names_states: Iterable[Tuple[str, str]], extra: Iterable[str] = ()) -> List[str]:
     """Every line a reflex order or a canned answer can produce for these devices, without duplicates."""
-    from stonesage.courage.agent import already_text, switched_text
+    from stonesage.computer.agent import already_text, switched_text
     lines: List[str] = []
     for name, _current in names_states:
         for state in ("on", "off"):

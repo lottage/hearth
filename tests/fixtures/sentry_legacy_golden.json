@@ -1,0 +1,1304 @@
+{
+ "act_cases": [
+  {
+   "subject_type": "person",
+   "summary": "A person."
+  },
+  {
+   "animal_details": {
+    "species": "cat"
+   },
+   "subject_type": "pet",
+   "summary": "A cat."
+  },
+  {
+   "animal_details": {
+    "species": "deer"
+   },
+   "species": "deer",
+   "subject_type": "wildlife",
+   "summary": "A deer.",
+   "wildlife_detected": true
+  },
+  {
+   "animal_details": {
+    "species": "deer"
+   },
+   "species": "deer",
+   "subject_type": "wildlife",
+   "summary": "A deer again.",
+   "wildlife_detected": true
+  },
+  {
+   "animal_details": {
+    "species": "fox"
+   },
+   "species": "fox",
+   "subject_type": "wildlife",
+   "summary": "A fox.",
+   "wildlife_detected": true
+  },
+  {
+   "animal_details": {
+    "species": "deer"
+   },
+   "species": "deer",
+   "subject_type": "wildlife",
+   "summary": "A deer that looks like a dog.",
+   "wildlife_detected": true
+  },
+  {
+   "animal_details": {
+    "species": "squirrel"
+   },
+   "species": "squirrel",
+   "subject_type": "wildlife",
+   "summary": "{BELLA} watches a squirrel.",
+   "wildlife_detected": true
+  },
+  {
+   "subject_type": "none",
+   "summary": "Empty."
+  },
+  {
+   "animal_details": {},
+   "species": "none",
+   "subject_type": "wildlife",
+   "summary": "Hm.",
+   "wildlife_detected": true
+  },
+  {
+   "animal_details": {
+    "species": "owl"
+   },
+   "species": "owl",
+   "subject_type": "wildlife",
+   "summary": "A canine-shaped shadow and an owl.",
+   "wildlife_detected": true
+  }
+ ],
+ "act_times": [
+  0,
+  10,
+  20,
+  100,
+  200,
+  500,
+  700,
+  710,
+  720,
+  730
+ ],
+ "acts": [
+  [
+   "person"
+  ],
+  [
+   "pet"
+  ],
+  [
+   "animal"
+  ],
+  [],
+  [
+   "animal"
+  ],
+  [
+   "pet"
+  ],
+  [
+   "pet"
+  ],
+  [],
+  [],
+  [
+   "pet"
+  ]
+ ],
+ "bursts": {
+  "camera.entry_front": {
+   "10": {
+    "interval": null,
+    "next_shot_in": null,
+    "shots": null,
+    "started": false
+   },
+   "15": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "80": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "None": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   }
+  },
+  "camera.living_room": {
+   "10": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "15": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "80": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "None": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   }
+  },
+  "camera.yard_back": {
+   "10": {
+    "interval": null,
+    "next_shot_in": null,
+    "shots": null,
+    "started": false
+   },
+   "15": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "80": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "None": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   }
+  },
+  "camera.yard_side": {
+   "10": {
+    "interval": null,
+    "next_shot_in": null,
+    "shots": null,
+    "started": false
+   },
+   "15": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "80": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   },
+   "None": {
+    "interval": 8.0,
+    "next_shot_in": 8.0,
+    "shots": 4,
+    "started": true
+   }
+  }
+ },
+ "clip_motion": {
+  "flicker_lighting": {
+   "has_motion": true,
+   "max_step": 0.0,
+   "span": 100.0
+  },
+  "one_frame": {
+   "has_motion": false,
+   "max_step": 0.0,
+   "span": 0.0
+  },
+  "slow_big": {
+   "has_motion": true,
+   "max_step": 2.5,
+   "span": 10.0
+  },
+  "span_only": {
+   "has_motion": false,
+   "max_step": 0.347222,
+   "span": 1.388889
+  },
+  "static": {
+   "has_motion": false,
+   "max_step": 0.0,
+   "span": 0.0
+  },
+  "tiny_shift": {
+   "has_motion": false,
+   "max_step": 0.138889,
+   "span": 0.555556
+  },
+  "two_frames": {
+   "has_motion": true,
+   "max_step": 5.555556,
+   "span": 5.555556
+  },
+  "walker": {
+   "has_motion": true,
+   "max_step": 7.291667,
+   "span": 7.291667
+  }
+ },
+ "clips": {
+  "flicker_lighting": [
+   [
+    [
+     0,
+     0,
+     320,
+     180,
+     40
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     320,
+     180,
+     60
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     320,
+     180,
+     80
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     320,
+     180,
+     100
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     320,
+     180,
+     120
+    ]
+   ]
+  ],
+  "one_frame": [
+   [
+    [
+     10,
+     10,
+     40,
+     40,
+     200
+    ]
+   ]
+  ],
+  "slow_big": [
+   [
+    [
+     0,
+     0,
+     1,
+     180,
+     150
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     9,
+     180,
+     150
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     17,
+     180,
+     150
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     25,
+     180,
+     150
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     33,
+     180,
+     150
+    ]
+   ]
+  ],
+  "span_only": [
+   [
+    [
+     0,
+     0,
+     10,
+     20,
+     255
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     20,
+     20,
+     255
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     30,
+     20,
+     255
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     40,
+     20,
+     255
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     50,
+     20,
+     255
+    ]
+   ]
+  ],
+  "static": [
+   [
+    [
+     10,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     10,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     10,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     10,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     10,
+     10,
+     40,
+     40,
+     200
+    ]
+   ]
+  ],
+  "tiny_shift": [
+   [
+    [
+     10,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     11,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     12,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     13,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     14,
+     10,
+     40,
+     40,
+     200
+    ]
+   ]
+  ],
+  "two_frames": [
+   [
+    [
+     10,
+     10,
+     40,
+     40,
+     200
+    ]
+   ],
+   [
+    [
+     100,
+     100,
+     40,
+     40,
+     200
+    ]
+   ]
+  ],
+  "walker": [
+   [
+    [
+     20,
+     60,
+     30,
+     70,
+     220
+    ]
+   ],
+   [
+    [
+     70,
+     60,
+     30,
+     70,
+     220
+    ]
+   ],
+   [
+    [
+     120,
+     60,
+     30,
+     70,
+     220
+    ]
+   ],
+   [
+    [
+     170,
+     60,
+     30,
+     70,
+     220
+    ]
+   ],
+   [
+    [
+     220,
+     60,
+     30,
+     70,
+     220
+    ]
+   ]
+  ]
+ },
+ "debounce_fired": [
+  1,
+  0,
+  0,
+  1,
+  1
+ ],
+ "debounce_offsets": [
+  0,
+  10,
+  29,
+  31,
+  61
+ ],
+ "delta_seq": [
+  0,
+  0,
+  128,
+  140,
+  255,
+  10
+ ],
+ "deltas": [
+  10.0,
+  0.0,
+  50.19607843137255,
+  4.705882352941177,
+  45.09803921568628,
+  96.07843137254902
+ ],
+ "ledger": {
+  "android.text_k1": "Person detected",
+  "android.text_k2": "Motion",
+  "android.text_k3": "hello",
+  "android.title_k1": "Back Yard",
+  "android.title_k2": "Kitchen",
+  "android.title_k3": "Chat",
+  "k1_post_time": 100,
+  "k2_post_time": 200
+ },
+ "ledger2": {
+  "android.text_tapo1": "Person",
+  "android.text_tplink2": "Person",
+  "android.title_tapo1": "Side Yard",
+  "android.title_tplink2": "Driveway",
+  "tapo1_post_time": 5,
+  "tplink2_post_time": 6
+ },
+ "ledger2_first": [
+  "camera.yard_side",
+  "camera.entry_front"
+ ],
+ "ledger3": {
+  "android.text_com.tplink.iot|1": "Person",
+  "android.title_com.tplink.iot|1": "Back Yard",
+  "com.tplink.iot|1_post_time": 50
+ },
+ "ledger3_first": [
+  "camera.yard_back"
+ ],
+ "ledger_first": [],
+ "ledger_second": [],
+ "levels": [
+  null,
+  5,
+  14,
+  15,
+  29,
+  30,
+  60,
+  100
+ ],
+ "parsed": [
+  {
+   "anatomy_traits": "whitetail tan",
+   "animal_details": {
+    "breed_or_type": "whitetail",
+    "coat_color_pattern": "tan",
+    "species": "Deer"
+   },
+   "detected": true,
+   "person_detected": false,
+   "pet_detected": false,
+   "species": "deer",
+   "subject_type": "wildlife",
+   "summary": "A deer.",
+   "wildlife_detected": true
+  },
+  {
+   "anatomy_traits": "",
+   "animal_details": {
+    "species": "Cat"
+   },
+   "detected": true,
+   "person_detected": false,
+   "pet_detected": true,
+   "species": "cat",
+   "subject_type": "pet",
+   "summary": "A cat.",
+   "wildlife_detected": false
+  },
+  {
+   "anatomy_traits": "",
+   "detected": false,
+   "person_detected": false,
+   "pet_detected": false,
+   "species": "none",
+   "subject_type": "none",
+   "summary": "Empty.",
+   "wildlife_detected": false
+  },
+  {
+   "anatomy_traits": "",
+   "detected": true,
+   "person_details": {
+    "hair": "short"
+   },
+   "person_detected": true,
+   "pet_detected": false,
+   "species": "none",
+   "subject_type": "person",
+   "summary": "A person.",
+   "wildlife_detected": false
+  },
+  {
+   "anatomy_traits": "",
+   "animal_details": {},
+   "detected": true,
+   "person_detected": false,
+   "pet_detected": false,
+   "species": "animal",
+   "subject_type": "wildlife",
+   "summary": "Something.",
+   "wildlife_detected": true
+  }
+ ],
+ "people": [
+  {
+   "clothing": "sweater, jeans, shoes",
+   "confidence": 0.95,
+   "gender": "female",
+   "hair": "brunette curly",
+   "id": "person-sam",
+   "is_trusted": true,
+   "name": "Sam",
+   "role": "Resident"
+  },
+  {
+   "clothing": "coat, jeans, boots",
+   "confidence": 0.95,
+   "gender": "female",
+   "hair": "blonde straight",
+   "id": "person-sam",
+   "is_trusted": true,
+   "name": "Sam",
+   "role": "Resident"
+  },
+  {
+   "clothing": "hoodie, shorts (bare legs), barefoot",
+   "confidence": 0.95,
+   "gender": "male",
+   "hair": "short dark",
+   "id": "person-alex",
+   "is_trusted": true,
+   "name": "Alex",
+   "role": "Resident"
+  },
+  {
+   "clothing": "jacket, pants, boots",
+   "confidence": 0.95,
+   "gender": "male",
+   "hair": "bald",
+   "id": "person-alex",
+   "is_trusted": true,
+   "name": "Alex",
+   "role": "Resident"
+  },
+  {
+   "clothing": "polo, pants",
+   "confidence": 0.95,
+   "gender": "male",
+   "hair": "long gray",
+   "id": "person-alex",
+   "is_trusted": true,
+   "name": "Alex",
+   "role": "Resident"
+  },
+  {
+   "clothing": "casual",
+   "confidence": 0.5,
+   "gender": "unknown",
+   "hair": "",
+   "id": "unknown-visitor",
+   "is_trusted": false,
+   "name": "Unrecognized Visitor",
+   "role": "Visitor"
+  },
+  {
+   "clothing": "red hoodie, pants, shoes",
+   "confidence": 0.95,
+   "gender": "unknown",
+   "hair": "",
+   "id": "person-alex",
+   "is_trusted": true,
+   "name": "Alex",
+   "role": "Resident"
+  },
+  {
+   "clothing": "casual",
+   "confidence": 0.95,
+   "gender": "unknown",
+   "hair": "",
+   "id": "person-sam",
+   "is_trusted": true,
+   "name": "Sam",
+   "role": "Resident"
+  },
+  {
+   "clothing": "casual",
+   "confidence": 0.5,
+   "gender": "unknown",
+   "hair": "",
+   "id": "unknown-visitor",
+   "is_trusted": false,
+   "name": "Unrecognized Visitor",
+   "role": "Visitor"
+  },
+  {
+   "clothing": "t-shirt, shorts (bare legs), sandals",
+   "confidence": 0.95,
+   "gender": "male",
+   "hair": "short dark",
+   "id": "person-alex",
+   "is_trusted": true,
+   "name": "Alex",
+   "role": "Resident"
+  },
+  {
+   "clothing": "t-shirt, jeans, shoes",
+   "confidence": 0.95,
+   "gender": "male",
+   "hair": "dark curly",
+   "id": "person-sam",
+   "is_trusted": true,
+   "name": "Sam",
+   "role": "Resident"
+  },
+  {
+   "clothing": "shirt, skirt (bare legs), barefoot",
+   "confidence": 0.5,
+   "gender": "unknown",
+   "hair": "red",
+   "id": "unknown-visitor",
+   "is_trusted": false,
+   "name": "Unrecognized Visitor",
+   "role": "Visitor"
+  },
+  {
+   "clothing": "shirt, pants, shoes",
+   "confidence": 0.95,
+   "gender": "male",
+   "hair": "short dark",
+   "id": "person-sam",
+   "is_trusted": true,
+   "name": "Sam",
+   "role": "Resident"
+  },
+  {
+   "clothing": "casual",
+   "confidence": 0.5,
+   "gender": "",
+   "hair": "",
+   "id": "unknown-visitor",
+   "is_trusted": false,
+   "name": "Unrecognized Visitor",
+   "role": "Visitor"
+  }
+ ],
+ "people_cases": [
+  {
+   "d": {
+    "footwear": "shoes",
+    "gender_presentation": "female",
+    "hair": "brunette curly",
+    "legs_bare": false,
+    "lower_clothing": "jeans",
+    "upper_clothing": "sweater"
+   },
+   "summary": "A woman at the door."
+  },
+  {
+   "d": {
+    "footwear": "boots",
+    "gender_presentation": "female",
+    "hair": "blonde straight",
+    "legs_bare": false,
+    "lower_clothing": "jeans",
+    "upper_clothing": "coat"
+   },
+   "summary": "A woman walking."
+  },
+  {
+   "d": {
+    "footwear": "barefoot",
+    "gender_presentation": "male",
+    "hair": "short dark",
+    "legs_bare": true,
+    "lower_clothing": "shorts",
+    "upper_clothing": "hoodie"
+   },
+   "summary": "A man in a hoodie."
+  },
+  {
+   "d": {
+    "footwear": "boots",
+    "gender_presentation": "male",
+    "hair": "bald",
+    "legs_bare": false,
+    "lower_clothing": "pants",
+    "upper_clothing": "jacket"
+   },
+   "summary": "A delivery driver with a box."
+  },
+  {
+   "d": {
+    "footwear": "none",
+    "gender_presentation": "male",
+    "hair": "long gray",
+    "legs_bare": false,
+    "lower_clothing": "pants",
+    "upper_clothing": "polo"
+   },
+   "summary": "A visitor on the porch."
+  },
+  {
+   "d": {
+    "footwear": "unknown",
+    "gender_presentation": "unknown",
+    "hair": "",
+    "legs_bare": false,
+    "lower_clothing": "",
+    "upper_clothing": ""
+   },
+   "summary": "Someone, too dark to see."
+  },
+  {
+   "d": {
+    "footwear": "shoes",
+    "gender_presentation": "unknown",
+    "hair": "",
+    "legs_bare": false,
+    "lower_clothing": "pants",
+    "upper_clothing": "red hoodie"
+   },
+   "summary": "A person in a red hoodie."
+  },
+  {
+   "d": {
+    "footwear": "",
+    "gender_presentation": "unknown",
+    "hair": "",
+    "legs_bare": false,
+    "lower_clothing": "",
+    "upper_clothing": ""
+   },
+   "summary": "{SAM} is carrying groceries."
+  },
+  {
+   "d": {
+    "footwear": "",
+    "gender_presentation": "unknown",
+    "hair": "",
+    "legs_bare": false,
+    "lower_clothing": "",
+    "upper_clothing": ""
+   },
+   "summary": "{ALEX} is mowing the lawn."
+  },
+  {
+   "d": {
+    "footwear": "sandals",
+    "gender_presentation": "male",
+    "hair": "short dark",
+    "legs_bare": true,
+    "lower_clothing": "shorts",
+    "upper_clothing": "t-shirt"
+   },
+   "summary": "A man in the yard."
+  },
+  {
+   "d": {
+    "footwear": "shoes",
+    "gender_presentation": "male",
+    "hair": "dark curly",
+    "legs_bare": false,
+    "lower_clothing": "jeans",
+    "upper_clothing": "t-shirt"
+   },
+   "summary": "A visitor."
+  },
+  {
+   "d": {
+    "footwear": "none",
+    "gender_presentation": "unknown",
+    "hair": "red",
+    "legs_bare": true,
+    "lower_clothing": "skirt",
+    "upper_clothing": "shirt"
+   },
+   "summary": "A child waving."
+  },
+  {
+   "d": {
+    "footwear": "shoes",
+    "gender_presentation": "male",
+    "hair": "short dark",
+    "legs_bare": false,
+    "lower_clothing": "pants",
+    "upper_clothing": "shirt"
+   },
+   "summary": "A woman and a man."
+  },
+  {
+   "d": {},
+   "summary": "Empty details."
+  }
+ ],
+ "periodic": {
+  "camera.entry_front": {
+   "100": null,
+   "14": null,
+   "15": null,
+   "29": null,
+   "30": null,
+   "5": null,
+   "60": null,
+   "None": null
+  },
+  "camera.living_room": {
+   "100": 90,
+   "14": 90,
+   "15": 90,
+   "29": 90,
+   "30": 90,
+   "5": 90,
+   "60": 90,
+   "None": 90
+  },
+  "camera.yard_back": {
+   "100": null,
+   "14": null,
+   "15": null,
+   "29": null,
+   "30": null,
+   "5": null,
+   "60": null,
+   "None": null
+  },
+  "camera.yard_side": {
+   "100": null,
+   "14": null,
+   "15": null,
+   "29": null,
+   "30": null,
+   "5": null,
+   "60": null,
+   "None": null
+  }
+ },
+ "pet_cases": [
+  {
+   "breed": "domestic shorthair",
+   "coat": "tuxedo black and white",
+   "species": "cat",
+   "summary": "A cat on the fence."
+  },
+  {
+   "breed": "tabby",
+   "coat": "orange",
+   "species": "cat",
+   "summary": "A cat in the grass."
+  },
+  {
+   "breed": "dachshund",
+   "coat": "black with tan points",
+   "species": "dog",
+   "summary": "A small dog."
+  },
+  {
+   "breed": "beagle",
+   "coat": "brown white",
+   "species": "dog",
+   "summary": "A dog."
+  },
+  {
+   "breed": "labrador",
+   "coat": "yellow",
+   "species": "dog",
+   "summary": "A big dog."
+  },
+  {
+   "breed": "",
+   "coat": "black and white",
+   "species": "",
+   "summary": "An animal at dusk."
+  },
+  {
+   "breed": "",
+   "coat": "black with brown markings",
+   "species": "",
+   "summary": "A creature."
+  },
+  {
+   "breed": "none",
+   "coat": "gray",
+   "species": "rabbit",
+   "summary": "A rabbit in the garden."
+  },
+  {
+   "breed": "mutt",
+   "coat": "gray",
+   "species": "dog",
+   "summary": "{BELLA} is on the sofa."
+  },
+  {
+   "breed": "none",
+   "coat": "blue",
+   "species": "bird",
+   "summary": "A canine-looking statue."
+  },
+  {
+   "breed": "",
+   "coat": "black",
+   "species": "dog",
+   "summary": "a tuxedo-coloured thing"
+  }
+ ],
+ "pets": [
+  {
+   "breed": "Domestic Shorthair (Tuxedo)",
+   "coat": "tuxedo black and white",
+   "id": "pet-bella",
+   "is_resident": true,
+   "name": "Bella",
+   "species": "Cat"
+  },
+  {
+   "breed": "Domestic Shorthair (Tuxedo)",
+   "coat": "orange",
+   "id": "pet-bella",
+   "is_resident": true,
+   "name": "Bella",
+   "species": "Cat"
+  },
+  {
+   "breed": "Dachshund (Long-Haired)",
+   "coat": "black with tan points",
+   "id": "pet-rex",
+   "is_resident": true,
+   "name": "Rex",
+   "species": "Dog"
+  },
+  {
+   "breed": "Dachshund (Long-Haired)",
+   "coat": "brown white",
+   "id": "pet-rex",
+   "is_resident": true,
+   "name": "Rex",
+   "species": "Dog"
+  },
+  {
+   "breed": "Dachshund (Long-Haired)",
+   "coat": "yellow",
+   "id": "pet-rex",
+   "is_resident": true,
+   "name": "Rex",
+   "species": "Dog"
+  },
+  {
+   "breed": "Domestic Shorthair (Tuxedo)",
+   "coat": "black and white",
+   "id": "pet-bella",
+   "is_resident": true,
+   "name": "Bella",
+   "species": "Cat"
+  },
+  {
+   "breed": "Dachshund (Long-Haired)",
+   "coat": "black with brown markings",
+   "id": "pet-rex",
+   "is_resident": true,
+   "name": "Rex",
+   "species": "Dog"
+  },
+  {
+   "breed": "None",
+   "coat": "gray",
+   "id": "unknown-pet",
+   "is_resident": false,
+   "name": "Unknown Rabbit",
+   "species": "Rabbit"
+  },
+  {
+   "breed": "Domestic Shorthair (Tuxedo)",
+   "coat": "gray",
+   "id": "pet-bella",
+   "is_resident": true,
+   "name": "Bella",
+   "species": "Cat"
+  },
+  {
+   "breed": "Dachshund (Long-Haired)",
+   "coat": "blue",
+   "id": "pet-rex",
+   "is_resident": true,
+   "name": "Rex",
+   "species": "Dog"
+  },
+  {
+   "breed": "Domestic Shorthair (Tuxedo)",
+   "coat": "black",
+   "id": "pet-bella",
+   "is_resident": true,
+   "name": "Bella",
+   "species": "Cat"
+  }
+ ],
+ "push_cases": [
+  {
+   "message": "Person detected",
+   "package": "com.tplink.iot",
+   "state": "Motion detected",
+   "title": "Back Yard"
+  },
+  {
+   "message": "Movement",
+   "package": "com.tplink.iot",
+   "state": "",
+   "title": "Side yard alert"
+  },
+  {
+   "message": "Vehicle detected",
+   "package": "com.tplink.iot",
+   "state": "",
+   "title": "Driveway"
+  },
+  {
+   "message": "Person",
+   "package": "com.tplink.iot",
+   "state": "",
+   "title": "Front door camera"
+  },
+  {
+   "message": "Pet detected",
+   "package": "com.tplink.iot",
+   "state": "",
+   "title": "Kitchen"
+  },
+  {
+   "message": "Pet",
+   "package": "com.tplink.iot",
+   "state": "",
+   "title": "{BELLA} on the couch"
+  },
+  {
+   "message": "Weekly digest",
+   "package": "com.example.mail",
+   "state": "",
+   "title": "Newsletter"
+  },
+  {
+   "message": "motion detected in the garage",
+   "package": "com.example.chat",
+   "state": "",
+   "title": "Chat"
+  },
+  {
+   "message": "Person detected",
+   "package": "com.tplink.iot",
+   "state": "",
+   "title": "Garage"
+  },
+  {
+   "message": "person",
+   "package": "com.tplink.iot",
+   "state": "",
+   "title": "backyard and front"
+  }
+ ],
+ "push_last": [
+  [
+   "camera.yard_back"
+  ],
+  [
+   "camera.yard_side"
+  ],
+  [
+   "camera.entry_front"
+  ],
+  [
+   "camera.entry_front"
+  ],
+  [
+   "camera.living_room"
+  ],
+  [
+   "camera.living_room"
+  ],
+  [],
+  [],
+  [],
+  [
+   "camera.yard_back"
+  ]
+ ],
+ "raws": [
+  "{\"detected\": true, \"subject_type\": \"wildlife\", \"animal_details\": {\"species\": \"Deer\", \"breed_or_type\": \"whitetail\", \"coat_color_pattern\": \"tan\"}, \"summary\": \"A deer.\"}",
+  "```json\n{\"detected\": true, \"subject_type\": \"pet\", \"animal_details\": {\"species\": \"Cat\"}, \"summary\": \"A cat.\"}\n```",
+  "```\n{\"detected\": false, \"subject_type\": \"none\", \"summary\": \"Empty.\"}\n```",
+  "{\"detected\": true, \"subject_type\": \"person\", \"person_details\": {\"hair\": \"short\"}, \"summary\": \"A person.\"}",
+  "{\"detected\": true, \"subject_type\": \"wildlife\", \"animal_details\": {}, \"summary\": \"Something.\"}"
+ ],
+ "sync_delay": 40
+}

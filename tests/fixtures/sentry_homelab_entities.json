@@ -1,0 +1,92 @@
+{
+  "people": [
+    {
+      "id": "person-sam",
+      "name": "Sam",
+      "role": "Resident",
+      "alert_level": "trusted_resident",
+      "match": {
+        "gender": "female",
+        "hair_any": [
+          "curly",
+          "brunette"
+        ],
+        "any": [
+          "woman"
+        ]
+      }
+    },
+    {
+      "id": "person-alex",
+      "name": "Alex",
+      "role": "Resident",
+      "alert_level": "trusted_resident",
+      "match": {
+        "gender": "male",
+        "hair_groups": [
+          [
+            "short"
+          ],
+          [
+            "dark"
+          ]
+        ],
+        "any": [
+          "hoodie",
+          "man"
+        ]
+      }
+    }
+  ],
+  "pets": [
+    {
+      "id": "pet-bella",
+      "name": "Bella",
+      "species": "cat",
+      "breed": "Domestic Shorthair (Tuxedo)",
+      "alert_level": "trusted_pet",
+      "match": {
+        "species": [
+          "cat"
+        ],
+        "any": [
+          "feline",
+          "tuxedo"
+        ],
+        "coat_groups": [
+          [
+            "black"
+          ],
+          [
+            "white"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "pet-rex",
+      "name": "Rex",
+      "species": "dog",
+      "breed": "Dachshund (Long-Haired)",
+      "alert_level": "trusted_pet",
+      "match": {
+        "species": [
+          "dog"
+        ],
+        "any": [
+          "dachshund",
+          "canine"
+        ],
+        "coat_groups": [
+          [
+            "black"
+          ],
+          [
+            "tan",
+            "brown"
+          ]
+        ]
+      }
+    }
+  ]
+}

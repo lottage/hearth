@@ -3,7 +3,7 @@ neutral default, courage/prompt.py PERSONA); the names and the owner's pronouns 
 text serves any home. Rendered for a household it is word-for-word the persona Computer had before
 (2026-10-10, checked by rendering both): its tool-choice evals were measured on that text."""
 
-from stonesage.courage.household import Household
+from stonesage.computer.household import Household
 
 PERSONA_HEAD = (
     "Your name is Computer: the computer in the attic of {home}, and their companion: dry, "

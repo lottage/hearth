@@ -1,13 +1,12 @@
 """Household vocabulary for speech recognition.
 
-Recognizers get the names of people and pets wrong ("Rex" -> "Rexx", "Bella" -> "Bela") because those words are rare in
+Recognizers get the names of people and pets wrong ("Milo" -> "Mila", "Alex" -> "Alec") because those words are rare in
 their training data. Two cheap fixes, both driven by one small file (vocab.txt):
   * a hint for Whisper (its initial prompt), so it expects the words;
   * `correct()`: a token that is a near miss for a known NAME is replaced by it. Deliberately narrow: same first letter,
     at most 1 edit for short words and 2 for longer ones, names only (never the hint-only words), tokens of 4+ letters.
 
-vocab.txt (your household's own: copy vocab.example.txt and put your names in it; without one the server runs and
-corrects nothing): one term per line; `#` comments; a leading `+` marks a hint-only word (device words, "Computer") that is given to
+vocab.txt: one term per line; `#` comments; a leading `+` marks a hint-only word (device words, "Computer") that is given to
 Whisper but never used for correction.
 """
 

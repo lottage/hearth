@@ -20,7 +20,7 @@ lists no one and approvals fall back to "the owner".
 import re
 from typing import Any, Dict
 
-from stonesage.courage.household import Household
+from stonesage.computer.household import Household
 
 _STREAM_SUFFIX = re.compile(r"_((hd|sd)_)?stream(_direct)?$")
 

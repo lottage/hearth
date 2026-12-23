@@ -1,0 +1,23 @@
+[Unit]
+Description=Hearth wildlife & presence sentry (Home Assistant cameras)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hearth
+EnvironmentFile=/etc/hearth/sentry.env
+Environment=SENTRY_CONFIG=/etc/hearth/sentry.json
+Environment=SENTRY_DATA_DIR=/var/lib/hearth-sentry
+Environment=PYTHONUNBUFFERED=1
+StateDirectory=hearth-sentry
+ExecStart=/opt/hearth/venv/bin/python -m hearth.sentry
+Restart=always
+RestartSec=8
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

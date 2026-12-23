@@ -436,7 +436,7 @@ def _post_api_presence_ask(h, parsed, body):
 def _post_api_presence_speak(h, parsed, body):
     """POST /api/presence/speak"""
     try:
-        from stonesage.courage.agent import plain_text
+        from stonesage.computer.agent import plain_text
         text = plain_text(body.get("text", "").strip())   # no markdown or U+202F in what is spoken
         voice = body.get("voice", "bm_george")
         speed = float(body.get("speed", 1.06))
@@ -472,9 +472,23 @@ def _post_api_voice_transcribe(h, parsed, body):
             h.send_json({"ok": False, "error": "Audio too short"}, 400)
             return
         from hearth import voice_client
-        res = voice_client.transcribe(load_config(), audio_data, mime_type)
-        h.send_json({"ok": True, "text": (res.get("text") or "").strip(),
-                        "engine": res.get("engine"), "ms": res.get("ms"), "via": res.get("via")})
+        cfg = load_config()
+        turn_res = None
+        if body.get("check_turn"):
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                f_stt = pool.submit(voice_client.transcribe, cfg, audio_data, mime_type)
+                f_trn = pool.submit(voice_client.check_turn, cfg, audio_data, mime_type)
+                res = f_stt.result()
+                turn_res = f_trn.result()
+        else:
+            res = voice_client.transcribe(cfg, audio_data, mime_type)
+        out = {"ok": True, "text": (res.get("text") or "").strip(),
+               "engine": res.get("engine"), "ms": res.get("ms"), "via": res.get("via")}
+        if isinstance(turn_res, dict) and turn_res.get("ok"):
+            out["turn_complete"] = bool(turn_res.get("complete", True))
+            out["turn_prob"] = turn_res.get("probability")
+        h.send_json(out)
     except Exception as e:
         logger.error("Voice transcribe error: %s", e)
         h.send_json({"ok": False, "error": str(e)}, 502)
@@ -776,7 +790,7 @@ def _post_api_hass_call(h, parsed, body):
 
     # CRITICAL SAFETY INVARIANT: Block power cuts to physical server infrastructure
     if domain in ["switch"] and service in ["turn_off", "toggle"]:
-        from stonesage.courage.tools import infra_words
+        from stonesage.computer.tools import infra_words
         blocklist = infra_words(load_config().get("infra_words"))
         if any(b in entity_id for b in blocklist):
             h.send_json({

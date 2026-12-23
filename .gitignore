@@ -18,3 +18,6 @@ data/
 deploy/voice-server/vocab.txt
 # the Alexa skill builder's output holds the relay key
 deploy/alexa-skill/out/
+# the sentry's own settings and environment (the token)
+deploy/sentry/sentry.json
+deploy/sentry/sentry.env

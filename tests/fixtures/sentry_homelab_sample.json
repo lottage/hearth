@@ -1,0 +1,92 @@
+{
+  "_help": "Placeholder version of the homelab sentry settings: same shape and power types as the real file (gitignored), made-up ids and addresses.",
+  "timezone": "Europe/London",
+  "data_dir": "/opt/cluster-bridge/wildlife",
+  "cameras": [
+    {
+      "id": "camera.yard_back",
+      "name": "Back Yard",
+      "power": "battery",
+      "battery_sensor": "sensor.yard_back_battery",
+      "keywords": [
+        "back yard",
+        "backyard",
+        "back"
+      ],
+      "tapo_entry_id": "ENTRY-BACK",
+      "trigger_debounce_s": 30
+    },
+    {
+      "id": "camera.yard_side",
+      "name": "Side Yard",
+      "power": "battery",
+      "battery_sensor": "sensor.yard_side_battery",
+      "keywords": [
+        "side yard",
+        "sideyard",
+        "side"
+      ],
+      "tapo_entry_id": "ENTRY-SIDE",
+      "trigger_debounce_s": 30
+    },
+    {
+      "id": "camera.entry_front",
+      "name": "Driveway/Front",
+      "power": "solar",
+      "battery_sensor": "sensor.entry_front_battery",
+      "poll_interval_s": 300,
+      "keywords": [
+        "driveway",
+        "front door",
+        "front"
+      ],
+      "tapo_entry_id": "ENTRY-FRONT",
+      "trigger_debounce_s": 30
+    },
+    {
+      "id": "camera.living_room",
+      "name": "Kitchen/Living",
+      "power": "mains",
+      "poll_interval_s": 90,
+      "keywords": [
+        "kitchen",
+        "living room",
+        "bella"
+      ],
+      "tapo_entry_id": "ENTRY-LIVING",
+      "trigger_debounce_s": 30,
+      "triggers": [
+        {
+          "entity": "binary_sensor.living_room_pet_detection",
+          "label": "Kitchen/Living (Bella)"
+        }
+      ]
+    }
+  ],
+  "coordinator": {
+    "url": "http://192.0.2.20:8001/v1"
+  },
+  "features": {
+    "tapo_clips": "auto",
+    "tapo_push": "auto",
+    "obsidian_dossiers": true
+  },
+  "tapo": {
+    "sync_delay_s": 40,
+    "push": {
+      "active_notifications_entity": "sensor.alex_phone_active_notification_count",
+      "last_notification_entity": "sensor.alex_phone_last_notification"
+    }
+  },
+  "qdrant": {
+    "url": "http://192.0.2.30:6333",
+    "embedder_url": "http://192.0.2.20:8003/v1"
+  },
+  "valkey": {
+    "host": "192.0.2.20",
+    "port": 6379
+  },
+  "assembly": {
+    "url": "http://192.0.2.20:8766/api/channels/vigilance-alerts/message"
+  }
+}

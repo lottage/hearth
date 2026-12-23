@@ -1,6 +1,6 @@
 """Speech engines. STT: Parakeet TDT, Moonshine, faster-whisper. TTS: Kokoro (ONNX, fp32).
 
-Benchmarks (docs/evals/voice-bench-2026-09-29.md): on the engine host these run 0.03-0.3 s per short clip, and short clips are
+Benchmarks (docs/evals/voice-bench-2026-09-29.md): on the voice host these run 0.03-0.3 s per short clip, and short clips are
 latency-bound, so 2-4 threads are best (more threads are slower). Models load lazily except the default, to keep RAM down.
 """
 
@@ -89,9 +89,9 @@ class SttEngines:
         t = time.time()
         with self._locks[engine]:
             text = fn(samples)
-        text = normalize_transcript(text)
         if self.use_correction:
             text = vocab.correct(text, self.names)
+        text = normalize_transcript(text, names=self.names)
         return text, engine, (time.time() - t) * 1000
 
 
@@ -100,10 +100,20 @@ class Tts:
 
     SAMPLE_RATE = 24000
 
-    def __init__(self, models_dir: str, threads: int = 4):
+    def __init__(self, models_dir: str, threads: int = 6):
+        import onnxruntime as rt
         from kokoro_onnx import Kokoro
         self._lock = threading.Lock()
-        self._k = Kokoro(f"{models_dir}/tts/kokoro-v1.0.onnx", f"{models_dir}/tts/voices-v1.0.bin")
+        model_path = f"{models_dir}/tts/kokoro-v1.0.onnx"
+        voices_path = f"{models_dir}/tts/voices-v1.0.bin"
+        if threads and threads > 0:
+            opts = rt.SessionOptions()
+            opts.intra_op_num_threads = int(threads)
+            opts.inter_op_num_threads = 1
+            sess = rt.InferenceSession(model_path, sess_options=opts, providers=["CPUExecutionProvider"])
+            self._k = Kokoro.from_session(sess, voices_path)
+        else:
+            self._k = Kokoro(model_path, voices_path)
         self.voices = sorted(self._k.get_voices())
         self.create("Warm up.", self.voices[0] if self.voices else "bm_george", 1.0)
 

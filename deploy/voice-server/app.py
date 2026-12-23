@@ -5,7 +5,7 @@
     GET  /health, GET /v1/voices
     Wyoming (Home Assistant): STT on WYOMING_STT_PORT, TTS on WYOMING_TTS_PORT (wyoming_servers.py)
 
-Replaces the CPU-only voice host (faster-whisper base.en ~3 s per clip, Kokoro 0.9-5 s) with the same API on a much faster host:
+Replaces the CPU-only voice LXC (faster-whisper base.en ~3 s per clip, Kokoro 0.9-5 s) with the same API on a much faster host:
 docs/evals/voice-bench-2026-09-29.md. LAN only, no auth (like the services it replaces).
 """
 
@@ -28,7 +28,7 @@ log = logging.getLogger("voice")
 MODELS = os.environ.get("VOICE_MODELS", "/opt/models/voice")
 STT_DEFAULT = os.environ.get("VOICE_STT_DEFAULT", "parakeet")
 STT_THREADS = int(os.environ.get("VOICE_STT_THREADS", "3"))
-TTS_THREADS = int(os.environ.get("VOICE_TTS_THREADS", "4"))
+TTS_THREADS = int(os.environ.get("VOICE_TTS_THREADS", "6"))
 VOCAB = os.environ.get("VOICE_VOCAB", "/opt/voice-server/vocab.txt")   # household names + hints (vocab.py)
 
 stt: SttEngines
@@ -55,6 +55,16 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="voice-server", lifespan=lifespan)
+
+
+@app.get("/.well-known/stonesage-service.json")
+def well_known_service():
+    return {
+        "service_id": "voice-server",
+        "role": "stt-tts",
+        "version": "1.0",
+        "capabilities": ["parakeet", "kokoro", "wyoming-stt", "wyoming-tts"],
+    }
 
 
 @app.get("/health")
@@ -106,3 +116,9 @@ async def speech(req: SpeechRequest):
     else:
         body, mime = audio.to_wav(samples, tts.SAMPLE_RATE), "audio/wav"
     return Response(body, media_type=mime, headers={"X-Synthesis-Ms": str(round(ms))})
+
+@app.post("/v1/audio/turn")
+async def audio_turn(file: UploadFile = File(...), threshold: float = Form(0.5)):
+    from smart_turn import predict_turn_bytes
+    raw = await file.read()
+    return predict_turn_bytes(raw, threshold=threshold)

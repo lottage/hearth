@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Presence corrections on the engine host (called by StoneSage over SSH; deployed to /opt/cluster-bridge/wildlife_admin.py).
+Presence corrections on the compute host (called by StoneSage over SSH; deployed to /opt/cluster-bridge/wildlife_admin.py).
 
     echo '<json args>' | python3 wildlife_admin.py <command>     (args on stdin: nothing user-typed reaches a shell)
 
@@ -8,7 +8,7 @@ Commands (all print one JSON object):
   profiles                          -> known_entities.json
   profile-add  {name, kind, species?, role?, traits?}   kind = person | pet
   reject       {file}               snapshots/<file> -> rejected/<file> (reversible; kept as negative examples)
-  relabel      {file, name}         snapshots/alex_<ts>.jpg -> snapshots/sam_<ts>.jpg (sam_<ts>-2.jpg if taken)
+  relabel      {file, name}         snapshots/alice_<ts>.jpg -> snapshots/bob_<ts>.jpg (bob_<ts>-2.jpg if taken)
   snapshot     {file}               the image, base64 (for training Frigate's face library from a correction)
 
 Every change is appended to corrections.jsonl; known_entities.json is backed up before each write.
@@ -114,8 +114,8 @@ def cmd_relabel(args):
     stem = f"{prefix(names[name.lower()])}_{SNAPSHOT.match(f).group(1)}"
     if re.fullmatch(re.escape(stem) + r"(-\d{1,2})?\.jpg", f):
         return {"ok": True, "file": f, "unchanged": True}
-    # Two subjects in one frame are saved in the same second (alex_<ts>.jpg + bella_<ts>.jpg): Bella -> Alex
-    # then becomes alex_<ts>-2.jpg
+    # Two subjects in one frame are saved in the same second (alice_<ts>.jpg + cat_<ts>.jpg): Cat -> Alice
+    # then becomes alice_<ts>-2.jpg
     new = next((c for c in [f"{stem}.jpg"] + [f"{stem}-{n}.jpg" for n in range(2, 100)]
                 if not os.path.exists(_path("snapshots", c))), None)
     if new is None:

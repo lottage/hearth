@@ -19,7 +19,12 @@ ORDER_FIRST = re.compile(r"^(?:please\s+)?(?:(?:can|could|would) you\s+)?(?:turn
 NAME_FIRST = re.compile(r"^(?:please\s+)?(?:(?:can|could|would) you\s+)?(?:(?:turn|switch|flip)\s+)?(.+?)\s+(on|off)"
                         r"(?:\s+please)?\s*[.!?]?$")
 COMPOUND = re.compile(r"\b(and|then|in|for|after|until|at|when|if|unless)\b|\d")
-QUESTION_START =re.compile(r"^(is|are|was|were|do|does|did|what|which|who|where|when|why|how)\b")
+QUESTION_START = re.compile(r"^(is|are|was|were|do|does|did|what|which|who|where|when|why|how)\b")
+STT_IT_IS_Q = re.compile(
+    r"^it(?:\s+is|'s)\s+(?:(?:the|my|our|that|this)\s+[a-z0-9][a-z0-9 _'-]{0,44}?\s+(?:on|off|open|closed|shut|locked|unlocked)"
+    r"|(?!cold\b|hot\b|warm\b|cool\b|dark\b|bright\b|loud\b|quiet\b)[a-z][a-z'-]{1,24}\s+(?:home|here|awake|asleep|outside|in\s+the\s+[a-z0-9 _'-]+))"
+    r"(?:\s+(?:right\s+now|now|yet|still))?\s*[.!?]?$"
+)
 # switches that are devices you'd switch by voice, not camera or firmware settings
 SWITCH_DEVICE = re.compile(r"\b(lights?|lamps?|plugs?|fans?)\b")
 SWITCH_SETTING = re.compile(r"\b(led|enabled|detection|alarm|privacy|auto|update|record|sync|lens|indicator|weight|mode)\b")
@@ -34,7 +39,7 @@ def _words(text: str) -> List[str]:
 def parse(text: str) -> Optional[Dict[str, str]]:
     """'turn off the tv lights' -> {'state': 'off', 'name': 'tv lights'}; None if not a bare on/off order."""
     t = re.sub(r"\s+", " ", (text or "").strip().lower())
-    if not t or QUESTION_START.match(t) or len(t) > 60:
+    if not t or QUESTION_START.match(t) or STT_IT_IS_Q.match(t) or len(t) > 60:
         return None
     m = ORDER_FIRST.match(t)
     order = {"state": m.group(1), "name": m.group(2)} if m else None
@@ -76,7 +81,7 @@ def match(order: Dict[str, str], ents: List[Dict[str, Any]]) -> Optional[Dict[st
 
 
 def resolve(text: str, ha_states: Callable[[str], Dict[str, Any]]) -> Optional[Tuple[Dict[str, Any], Dict[str, str]]]:
-    """The home reflex as the agent loop sees it (injected as CourageAgent.reflex_resolve, so the loop never imports this
+    """The home reflex as the agent loop sees it (injected as ComputerAgent.reflex_resolve, so the loop never imports this
     module): (entity, order) for a bare on/off order naming exactly one device, else None."""
     order = parse(text)
     if not order:
@@ -127,7 +132,7 @@ class LearnedReflexes:
     def learn(self, text: str, args: Dict[str, Any], name: str) -> bool:
         key = phrase_key(text)
         if (not key or len(text) > 60 or args.get("service") not in LEARNABLE_SERVICES or args.get("data")
-                or COMPOUND.search(text.lower()) or QUESTION_START.match(key)):
+                or COMPOUND.search(text.lower()) or QUESTION_START.match(key) or STT_IT_IS_Q.match(text.strip().lower())):
             return False
         with self._lock:
             old = self.items.get(key, {})
